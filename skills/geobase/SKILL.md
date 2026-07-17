@@ -75,6 +75,7 @@ Sections below that reference `geobase-cli` describe the **target** workflow onc
 | Raster COG / satellite on map | `@geobase-titiler` |
 | Import local files to project DB | `@geobase-project-db-data-import` |
 | OSM import job | `@geobase-worker-osm-import` |
+| Overture Maps import job | `@geobase-worker-overture-import` |
 
 See [ARCHITECTURE.md](../../ARCHITECTURE.md) for catalog areas (matches README table).
 
