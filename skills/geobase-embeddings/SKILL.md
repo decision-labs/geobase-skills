@@ -18,9 +18,12 @@ Use this hierarchy:
 
 1. Create embeddings only via workers:
    - `@geobase-embeddings-create-via-workers`
+   - then pick the worker skill:
+     - **OSM + H3 (SRAI):** `@geobase-worker-srai-embeddings` — CountEmbedder / Hex2Vec / GeoVex
+     - **Raster / GeoTIFF (GeoAI):** `@geobase-worker-geoai-embeddings` — DINOv* and other vision models
 2. Manage metadata via catalogue API (RUD):
    - `@geobase-embeddings-catalogue-management`
 3. Build applications with RPC APIs:
-   - `@geobase-embeddings-rpc-applications`
+   - `@geobase-embeddings-rpc-applications` (`similarity_search`, `change_detection`, …)
 4. Troubleshooting:
    - `@geobase-embeddings-troubleshooting`

@@ -24,9 +24,9 @@ Do not create embeddings tables through ad-hoc direct RPC flows. Use worker job 
 
 ## Task-specific guides
 
-- `@geobase-worker-geoai-embeddings`
-- `@geobase-worker-srai-embeddings`
-- `@geobase-worker-osm-import` *(context only; OSM import is not itself an embeddings creation flow, but can be an upstream data-prep/input step for embeddings workflows).*
+- `@geobase-worker-srai-embeddings` — **SRAI GeoEmbeddings**: OSM features → H3 regions → CountEmbedder / Hex2Vec / GeoVex → `geoembeddings.*` table (`createSraiEmbeddings`)
+- `@geobase-worker-geoai-embeddings` — **GeoAI / imagery**: GeoTIFF tiles → vision models (e.g. DINOv*) → `geoembeddings.*` (`createGeoEmbeddings`)
+- `@geobase-worker-osm-import` *(context only; OSM import is not itself an embeddings creation flow, but can be upstream data prep).*
 
 ## Required inputs
 
