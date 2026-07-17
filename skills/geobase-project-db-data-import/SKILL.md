@@ -13,7 +13,7 @@ metadata:
 - Load a **local file** into the Geobase project database
 - GeoParquet, GeoJSON, GPKG, Shapefile, CSV, Parquet → Postgres
 - Needs `DATABASE_URI` in the user's local environment (human in the loop — e.g. gitignored `.env.db`, direnv, or exported shell vars; not in chat)
-- **Not** for OSM worker import (`@geobase-worker-osm-import`)
+- **Not** for OSM worker import (`@geobase-worker-osm-import`) or Overture Maps (`@geobase-worker-overture-import`)
 
 ## Required Inputs
 

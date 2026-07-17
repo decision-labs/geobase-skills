@@ -74,6 +74,7 @@ Bundle page: **https://skills.sh/decision-labs/geobase-skills**
 | **Workers** | SRAI GeoEmbeddings (OSM + H3) | `@geobase-worker-srai-embeddings` |
 | | GeoAI embeddings (raster / GeoTIFF) | `@geobase-worker-geoai-embeddings` |
 | | OSM import | `@geobase-worker-osm-import` |
+| | Overture Maps import | `@geobase-worker-overture-import` |
 | **Maps** | Vector tiles / MapLibre | `@geobase-tileserver` |
 | | Raster COG / Titiler | `@geobase-titiler` |
 | **Data** | Project DB import | `@geobase-project-db-data-import` |

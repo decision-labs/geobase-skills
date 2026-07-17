@@ -73,6 +73,13 @@
       "path": "skills/geobase-worker-osm-import"
     },
     {
+      "name": "geobase-worker-overture-import",
+      "area": "workers",
+      "dependencies": ["geobase"],
+      "description": "Create and validate Overture Maps import worker jobs (overtureImportArea). Triggers on Overture import, Overture buildings, overturemaps layers, segment/streets/water/place when OSM coverage is thin.",
+      "path": "skills/geobase-worker-overture-import"
+    },
+    {
       "name": "geobase-tileserver",
       "area": "maps",
       "dependencies": ["geobase"],
