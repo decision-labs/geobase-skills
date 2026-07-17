@@ -71,8 +71,8 @@ Bundle page: **https://skills.sh/decision-labs/geobase-skills**
 | | Catalogue metadata (RUD) | `@geobase-embeddings-catalogue-management` |
 | | RPC applications | `@geobase-embeddings-rpc-applications` |
 | | Troubleshooting | `@geobase-embeddings-troubleshooting` |
-| **Workers** | SRAI embeddings | `@geobase-worker-srai-embeddings` |
-| | GeoAI embeddings | `@geobase-worker-geoai-embeddings` |
+| **Workers** | SRAI GeoEmbeddings (OSM + H3) | `@geobase-worker-srai-embeddings` |
+| | GeoAI embeddings (raster / GeoTIFF) | `@geobase-worker-geoai-embeddings` |
 | | OSM import | `@geobase-worker-osm-import` |
 | **Maps** | Vector tiles / MapLibre | `@geobase-tileserver` |
 | | Raster COG / Titiler | `@geobase-titiler` |

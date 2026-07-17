@@ -55,7 +55,7 @@
       "name": "geobase-worker-srai-embeddings",
       "area": "workers",
       "dependencies": ["geobase", "geobase-embeddings-create-via-workers"],
-      "description": "Create and validate SRAI embeddings worker jobs (createSraiEmbeddings): pipeline payload, model registry, job polling. Triggers on SRAI, satellite imagery embeddings, remote sensing embeddings, createSraiEmbeddings.",
+      "description": "Create GeoEmbeddings from OSM + H3 via createSraiEmbeddings (CountEmbedder, Hex2Vec, GeoVex). Triggers on SRAI, OSM embeddings, H3 embeddings, CountEmbedder, Hex2Vec, GeoVex, createSraiEmbeddings — not satellite/raster GeoAI.",
       "path": "skills/geobase-worker-srai-embeddings"
     },
     {

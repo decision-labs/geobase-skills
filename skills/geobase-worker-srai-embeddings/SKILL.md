@@ -1,91 +1,49 @@
 ---
 name: geobase-worker-srai-embeddings
-description: "Create and validate SRAI embeddings worker jobs (createSraiEmbeddings): pipeline payload, model registry, job polling. Triggers on SRAI, satellite imagery embeddings, remote sensing embeddings, createSraiEmbeddings."
+description: "Create GeoEmbeddings tables from OSM + H3 via createSraiEmbeddings (CountEmbedder, Hex2Vec, GeoVex). Triggers on SRAI, OSM embeddings, H3 embeddings, CountEmbedder, Hex2Vec, GeoVex, createSraiEmbeddings — not satellite/raster GeoAI."
 metadata:
   author: geobase
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
-# Worker: SRAI Embeddings
+# Worker: SRAI GeoEmbeddings (OSM + H3)
 
 ## When to use this skill
 
 - Submit or debug a `createSraiEmbeddings` worker job
-- SRAI / satellite / remote-sensing embedding pipeline for a project
-- After `@geobase-embeddings-create-via-workers` routing confirms worker-first creation
+- Build **vector / OSM-feature** embeddings on an H3 grid (SRAI), stored as a `geoembeddings.*` table
+- After `@geobase-embeddings-create-via-workers` confirms worker-first creation
+
+**Not this skill:** raster / satellite / GeoTIFF / DINOv* jobs → `@geobase-worker-geoai-embeddings` (`createGeoEmbeddings`).
+
+Docs: [Automated SRAI pipeline](https://docs.geobase.app/guides/srai/automated_srai_pipeline)
+
+## What SRAI produces
+
+| Pipeline `fitterArgs.modelName` | Catalogue / registry id | Notes |
+| ------------------------------- | ----------------------- | ----- |
+| `count` | `srai-count-osm-v1` | CountEmbedder; dimension = OSM tag columns for the run |
+| `hex2vec` | `srai-hex2vec-osm-v1` | Trains Hex2Vec on the fly |
+| `geovex` | `srai-geovex-osm-v1` | Trains GeoVex on the fly; needs enough OSM features |
+
+Regionalizer today: **H3 only** (`regionalizerArgs.dgg.kind: "h3"`). S2 is rejected by the worker schema.
 
 ## Secrets (human in the loop)
 
-Worker HTTP calls need **`GEOBASE_SERVICE_ROLE_KEY`**. The CLI and agents cannot obtain it. **Ask the user** to put the real key in a gitignored **`.env.secrets`** before any worker API step. Do not paste the key in chat. See `@geobase` → **Secrets (human in the loop)**.
+Worker HTTP needs **`GEOBASE_SERVICE_ROLE_KEY`**. Agents cannot obtain it. Ask the user to put it in a gitignored **`.env.secrets`** (or equivalent). Do not paste keys in chat. See `@geobase` → **Secrets (human in the loop)**.
 
-## Required Inputs
+## Required inputs
 
-- `@geobase` → **Private beta (CLI not shipped)** if `geobase-cli` is unavailable
-- authenticated CLI session (`geobase-cli login`) when CLI is installed
+- `@geobase` → private-beta / Studio path if CLI unavailable
 - `project_ref`
-- `GEOBASE_SERVICE_ROLE_KEY` from user-provided `.env.secrets` (not from chat or CLI placeholders)
-- payload JSON with:
-  - `tableName`
-  - `pipeline` object
-  - optional: `uploadArtifactsToStorage`, `pretrainedModelRunId`, `ownerUuid`
+- `GEOBASE_SERVICE_ROLE_KEY` in local secrets file
+- Payload: `tableName` + `pipeline` (+ optional `uploadArtifactsToStorage`, `pretrainedModelRunId`, `ownerUuid`)
 
-## Procedure
-
-1. Validate session and project:
-   - `geobase-cli whoami`
-   - `geobase-cli projects refs`
-2. Bootstrap non-secret env, then load secrets from disk:
-   - `geobase-cli projects env <project-ref> --persona web --format dotenv` → `GEOBASE_PROJECT_REF`, `GEOBASE_API_URI`, anon key, etc.
-   - user must provide **`GEOBASE_SERVICE_ROLE_KEY`** in **`.env.secrets`** (human in the loop)
-   - `set -a && source .env.secrets && set +a` (user runs locally; agent does not read secret values)
-3. Fetch canonical model registry JSON and validate selected SRAI model:
-   - `https://gist.githubusercontent.com/mhassanch/5acd83c04618c83e29d118ac722bb805/raw/geobase_models_registry.json`
-   - map payload SRAI model to registry `id` and ensure it is available.
-4. Validate payload:
-   - table name rule (canonical): `^[a-z][a-z0-9_]{0,62}$`
-   - ensure `pipeline` exists and is an object.
-   - strict check (required): verify target table does not already exist before submit.
-     - use `@geobase-embeddings-catalogue-management` to list embedding tables (catalogue) before submit.
-5. Check worker capacity first:
-   - call `GET https://${GEOBASE_PROJECT_REF}.geobase.app/worker/capacity` with:
-     - header: `apikey: ${GEOBASE_SERVICE_ROLE_KEY}`
-     - header: `Authorization: Bearer ${GEOBASE_SERVICE_ROLE_KEY}`
-   - read `maxH3Cells` from response.
-6. Estimate H3 cells before submit:
-   - estimate cells from AOI + `pipeline.regionalizerArgs.dgg.resolution`.
-   - if estimate exceeds `maxH3Cells`, stop and ask user for approved payload changes.
-7. If over capacity, stop and ask for explicit user approval. Do not change payload silently.
-8. Submit using worker endpoint:
-   - direct project worker API:
-     - `POST https://${GEOBASE_PROJECT_REF}.geobase.app/worker/jobs/createSraiEmbeddings`
-   - required headers:
-     - `apikey: ${GEOBASE_SERVICE_ROLE_KEY}`
-     - `Authorization: Bearer ${GEOBASE_SERVICE_ROLE_KEY}`
-     - `Content-Type: application/json`
-9. Poll by id (match path used at submit):
-   - direct project worker API:
-     - `GET https://${GEOBASE_PROJECT_REF}.geobase.app/worker/jobs/createSraiEmbeddings/<job_id>`
-10. Polling timing guidance:
-   - start every 5s for first minute, then use backoff (10s, 20s, 30s max).
-   - long extraction / fit phases can run for extended time; do not treat as failure unless status is `failed` or request times out repeatedly.
-11. Stop only on terminal state (`success` or `failed`).
-12. Validate created table and embedding outputs.
-
-### Submit Rule (Mandatory)
-
-Submit only after all checks pass:
-
-- capacity fetched successfully from `/capacity`
-- `estimated_h3_cells <= maxH3Cells`
-- table-name and collision checks passed
-- payload unchanged from user intent unless explicitly approved
-- model is validated against registry `id`
-
-## Example Payload
+## Pipeline shape (wire payload)
 
 ```json
 {
-  "tableName": "srai_berlin_v1",
+  "tableName": "srai_berlin_count_v1",
   "pipeline": {
     "dataLoaderArgs": {
       "query": "Berlin, Germany",
@@ -96,18 +54,51 @@ Submit only after all checks pass:
       "query": "Berlin, Germany"
     },
     "fitterArgs": {
-      "modelName": "hex2vec"
+      "modelName": "count"
     }
   },
   "uploadArtifactsToStorage": false
 }
 ```
 
-## Failure Handling
+Rules:
 
-- If auth fails: run `geobase-cli login`, then retry.
-- If payload schema fails: fix `pipeline` structure first; do not retry unchanged payload.
-- If table validation fails: use `^[a-z][a-z0-9_]{0,62}$` and a new name.
-- For upstream OSM extraction instability: use smaller query area and lower complexity pipeline first.
-- If job appears stalled during long extraction/fitting: continue polling with backoff before retrying.
-- If 5xx worker errors: capture payload shape + project ref + timestamp; retry once.
+- `dataLoaderArgs.query` and `regionalizerArgs.query` must match (place string **or** GeoJSON object).
+- `filter` is one of:
+  - preset string: `hex2vec` | `base_osm` | `geofabrik`
+  - grouped: `{ "presetId": "base_osm"|"geofabrik", "fullGroups": [...], "partialGroups": { ... } }`
+  - flat: `{ "filterValues": { "amenity": ["school"] } }`
+- Table name: `^[a-z][a-z0-9_]{0,62}$`
+- Prefer small AOI + moderate H3 resolution (e.g. 9) for first runs.
+
+## Procedure
+
+1. Session / project: `geobase-cli whoami`, `geobase-cli projects refs` (or Studio `project_ref`).
+2. Env: `geobase-cli projects env <ref> --persona web --format dotenv` for non-secrets; user sources `.env.secrets` for service role.
+3. Validate model intent against registry ids above (and Studio/worker model list). Payload uses short names (`count` / `hex2vec` / `geovex`); catalogue rows use `srai-*-osm-v1`.
+4. Catalogue collision check via `@geobase-embeddings-catalogue-management` — do not overwrite an existing table name.
+5. Capacity: `GET https://${GEOBASE_PROJECT_REF}.geobase.app/worker/capacity` with `apikey` + `Authorization: Bearer` = service role. Read `maxH3Cells`.
+6. Estimate H3 cells from AOI + resolution; if over `maxH3Cells`, stop and ask the user for an approved smaller AOI / lower resolution. Never silently change the payload.
+7. Submit: `POST https://${GEOBASE_PROJECT_REF}.geobase.app/worker/jobs/createSraiEmbeddings`
+8. Poll: `GET .../worker/jobs/createSraiEmbeddings/<job_id>` — 5s then backoff (10s / 20s / 30s). OSM extract + Hex2Vec/GeoVex fit can run a long time; only fail on `failed` or repeated timeouts.
+9. On `success`: confirm `geoembeddings.<tableName>` and catalogue entry; then apps use `@geobase-embeddings-rpc-applications` (`similarity_search`, etc.).
+
+### Submit rule (mandatory)
+
+Only submit when capacity check passed, estimated cells ≤ `maxH3Cells`, table checks passed, and model/filter match user intent.
+
+## Failure handling
+
+- Auth → login / refresh service role in `.env.secrets`
+- Schema errors → fix `pipeline` (matched queries, H3-only dgg, valid filter)
+- GeoVex feature-count errors → richer OSM filter / larger AOI or switch to `count` / `hex2vec`
+- Overpass / OSM flakiness → smaller AOI, retry once
+- Stalled job → keep polling with backoff before resubmit
+
+## Related skills
+
+- `@geobase-embeddings-create-via-workers` — routing before submit
+- `@geobase-worker-geoai-embeddings` — raster GeoTIFF embeddings
+- `@geobase-embeddings-catalogue-management` — list / visibility / delete
+- `@geobase-embeddings-rpc-applications` — query embeddings after create
+- `@geobase-embeddings-troubleshooting`
