@@ -80,6 +80,13 @@
       "path": "skills/geobase-worker-overture-import"
     },
     {
+      "name": "geobase-worker-archive-to-pmtiles",
+      "area": "workers",
+      "dependencies": ["geobase"],
+      "description": "Create and validate archiveToPmtiles worker jobs. Triggers on PMTiles export, PostGIS table archive, vector tile snapshot to Storage bucket pmtiles.",
+      "path": "skills/geobase-worker-archive-to-pmtiles"
+    },
+    {
       "name": "geobase-tileserver",
       "area": "maps",
       "dependencies": ["geobase"],
