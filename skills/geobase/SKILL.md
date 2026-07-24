@@ -76,6 +76,7 @@ Sections below that reference `geobase-cli` describe the **target** workflow onc
 | Import local files to project DB | `@geobase-project-db-data-import` |
 | OSM import job | `@geobase-worker-osm-import` |
 | Overture Maps import job | `@geobase-worker-overture-import` |
+| PostGIS table → PMTiles archive | `@geobase-worker-archive-to-pmtiles` |
 
 See [ARCHITECTURE.md](../../ARCHITECTURE.md) for catalog areas (matches README table).
 
@@ -176,6 +177,8 @@ Use `@geobase-embeddings` as the index, then follow focused skills:
 For worker job flows and troubleshooting, use:
 
 - `@geobase-worker-osm-import`
+- `@geobase-worker-overture-import`
+- `@geobase-worker-archive-to-pmtiles`
 - `@geobase-worker-geoai-embeddings`
 - `@geobase-worker-srai-embeddings`
 
