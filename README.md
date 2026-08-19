@@ -76,6 +76,7 @@ Bundle page: **https://skills.sh/decision-labs/geobase-skills**
 | | OSM import | `@geobase-worker-osm-import` |
 | | Overture Maps import | `@geobase-worker-overture-import` |
 | | PostGIS → PMTiles archive | `@geobase-worker-archive-to-pmtiles` |
+| | PostGIS → OGC 3D Tiles 1.1 | `@geobase-worker-create-3d-tiles` |
 | **Maps** | Vector tiles / MapLibre | `@geobase-tileserver` |
 | | Raster COG / Titiler | `@geobase-titiler` |
 | **Data** | Project DB import | `@geobase-project-db-data-import` |

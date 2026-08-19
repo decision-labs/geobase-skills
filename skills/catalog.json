@@ -87,6 +87,13 @@
       "path": "skills/geobase-worker-archive-to-pmtiles"
     },
     {
+      "name": "geobase-worker-create-3d-tiles",
+      "area": "workers",
+      "dependencies": ["geobase"],
+      "description": "Create and validate create3dTiles worker jobs. Triggers on 3D Tiles, pg2b3dm, i3dm.export, PostGIS buildings to glTF tileset, OGC 3D Tiles 1.1 — not live MVT or PMTiles.",
+      "path": "skills/geobase-worker-create-3d-tiles"
+    },
+    {
       "name": "geobase-tileserver",
       "area": "maps",
       "dependencies": ["geobase"],

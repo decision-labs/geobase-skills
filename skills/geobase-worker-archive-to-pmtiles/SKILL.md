@@ -107,6 +107,7 @@ Only submit when bucket `pmtiles` exists, identifiers are valid, and the table i
 ## Related skills
 
 - `@geobase-tileserver` — live vector MVT from PostGIS tables
+- `@geobase-worker-create-3d-tiles` — OGC 3D Tiles 1.1 (glTF) from 3D PostGIS tables
 - `@geobase-project-db-data-import` — load local files into Postgres first
 - `@geobase-worker-osm-import` / `@geobase-worker-overture-import` — populate tables before archiving
 - `@geobase` — secrets, project ref, routing
