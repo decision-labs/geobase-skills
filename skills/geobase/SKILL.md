@@ -77,6 +77,7 @@ Sections below that reference `geobase-cli` describe the **target** workflow onc
 | OSM import job | `@geobase-worker-osm-import` |
 | Overture Maps import job | `@geobase-worker-overture-import` |
 | PostGIS table → PMTiles archive | `@geobase-worker-archive-to-pmtiles` |
+| PostGIS table → OGC 3D Tiles 1.1 | `@geobase-worker-create-3d-tiles` |
 
 See [ARCHITECTURE.md](../../ARCHITECTURE.md) for catalog areas (matches README table).
 
@@ -179,6 +180,7 @@ For worker job flows and troubleshooting, use:
 - `@geobase-worker-osm-import`
 - `@geobase-worker-overture-import`
 - `@geobase-worker-archive-to-pmtiles`
+- `@geobase-worker-create-3d-tiles`
 - `@geobase-worker-geoai-embeddings`
 - `@geobase-worker-srai-embeddings`
 
@@ -190,6 +192,8 @@ For map tiles and map visualization workflows, use:
 
 - `@geobase-tileserver` — vector MVT from PostGIS tables
 - `@geobase-titiler` — raster COG tiles (satellite, DEM, multispectral)
+
+OGC 3D Tiles (batched meshes / instanced models) is **not** tileserver MVT — use `@geobase-worker-create-3d-tiles`.
 
 For embeddings management workflows, use:
 

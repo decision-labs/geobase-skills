@@ -14,6 +14,7 @@ metadata:
 - GeoParquet, GeoJSON, GPKG, Shapefile, CSV, Parquet → Postgres
 - Needs `DATABASE_URI` in the user's local environment (human in the loop — e.g. gitignored `.env.db`, direnv, or exported shell vars; not in chat)
 - **Not** for OSM worker import (`@geobase-worker-osm-import`) or Overture Maps (`@geobase-worker-overture-import`)
+- After 3D geometry is in PostGIS, tile with `@geobase-worker-create-3d-tiles` (not this skill)
 
 ## Required Inputs
 

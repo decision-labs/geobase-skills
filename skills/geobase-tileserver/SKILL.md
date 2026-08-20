@@ -13,6 +13,7 @@ metadata:
 - Map a **PostGIS table** with a geometry column (vector MVT)
 - MapLibre `vector` source/layer, filters, choropleth styling
 - **Not** for raster COG imagery — use `@geobase-titiler`
+- **Not** for OGC 3D Tiles (glTF tilesets from 3D PostGIS) — use `@geobase-worker-create-3d-tiles`
 
 ## Required Inputs
 
@@ -166,3 +167,4 @@ const transformRequest = (url, resourceType) => {
 ## Related Skills
 
 - `@geobase-titiler` — raster COG overlays (Titiler at `/titiler/v1`), not vector MVT
+- `@geobase-worker-create-3d-tiles` — OGC 3D Tiles 1.1 from PostGIS (not MVT)
