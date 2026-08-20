@@ -46,7 +46,7 @@ Shared worker pool callers also need an org **Services API key** plus a `project
 | `3dtiles/{table}/content/*` | glTF / glb tiles (plus `subtrees/` when implicit tiling) |
 | `3dtiles/{table}.snapshot.json` | Snapshot metadata (overwrite on re-run) |
 
-This is a **tree**, not one signed URL. Viewers must send Storage `apikey` / `Authorization` on **every** tileset and content fetch (`3d-tiles-renderer` `requestHeaders`; Cesium `Resource` headers). Objects stay private.
+This is a **tree**, not one signed URL. Viewers must send Storage `apikey` / `Authorization` on **every** tileset and content fetch (`3d-tiles-renderer` `requestHeaders`; Cesium `Resource` headers). Use password login, then pass the session access token (or the project anon key). Never a password or `service_role` in the browser. Objects stay private.
 
 On success, snapshot fields are mirrored on job `metadata.snapshot` (`tilesetUrl`, `rows`, `bytes`, `toolVersions`, `authHeadersHint`).
 
