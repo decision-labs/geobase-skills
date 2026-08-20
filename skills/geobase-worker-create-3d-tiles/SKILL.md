@@ -11,7 +11,7 @@ metadata:
 ## When to use this skill
 
 - Tile one **3D PostGIS table** to [OGC 3D Tiles 1.1](https://www.ogc.org/standard/3dtiles/) (glTF 2.0 content) via `create3dTiles`
-- Batched meshes (`POLYGON Z` / `POLYHEDRALSURFACE Z` / `TIN`) with pg2b3dm **2.27.0**
+- Batched meshes (`POLYGON Z` / `MULTIPOLYGON Z` / `POLYHEDRALSURFACE Z` / `TIN`) with pg2b3dm **2.27.0** — including 3DBAG LoD1.2 and LoD2.2. Same `create3dTiles` job; not a new worker type.
 - Instanced points (`POINT Z`) with i3dm.export **2.18.1** + a glTF model in Storage
 - Studio path: **Tile Server → Tables → Create 3D Tiles** (batched; instanced still uses the API)
 - **Not** live 2D vector MVT (`@geobase-tileserver`), PMTiles archives (`@geobase-worker-archive-to-pmtiles`), GeoEmbeddings fill-extrusion “3D”, raster COG (`@geobase-titiler`), or image+GCP photogrammetry
