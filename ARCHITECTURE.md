@@ -10,7 +10,7 @@ Agent skills catalog for Geobase. Skills are self-contained playbooks (no privat
 | ---- | ------- | ------ |
 | **platform** | Umbrella: beta setup, secrets, scope, routing | `@geobase` |
 | **geoembeddings** | Embeddings lifecycle: index → create → catalogue → RPC → troubleshoot | `@geobase-embeddings*` |
-| **workers** | Background worker jobs (embeddings pipelines, OSM) | `@geobase-worker-*` |
+| **workers** | Background worker jobs (embeddings pipelines, OSM, Overture, CSV zip/gzip COPY, PMTiles) | `@geobase-worker-*` |
 | **maps** | Vector MVT and raster COG visualization | `@geobase-tileserver`, `@geobase-titiler` |
 | **data** | Local file import into project Postgres | `@geobase-project-db-data-import` |
 

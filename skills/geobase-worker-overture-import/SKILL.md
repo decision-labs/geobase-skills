@@ -13,7 +13,7 @@ metadata:
 - Import [Overture Maps](https://docs.overturemaps.org/guides/) layers into a Geobase project via `overtureImportArea`
 - Fill gaps when OSM building (or other) coverage is thin — e.g. geobase-kblock workspaces
 - Select specific Overture types (`building`, `segment`, `water`, `place`, …)
-- **Not** for OSM (`@geobase-worker-osm-import`) or local file import (`@geobase-project-db-data-import`)
+- **Not** for OSM (`@geobase-worker-osm-import`), local file import (`@geobase-project-db-data-import`), or gzip/zip CSV COPY (`@geobase-worker-csv-zip-import`)
 
 Authoritative worker spec: `apps/worker/specs/OVERTURE_IMPORT.md` in the Geobase monorepo. OpenAPI: worker `GET /ui` / `GET /doc`.
 

@@ -1,9 +1,9 @@
 ---
 name: geobase-project-db-data-import
-description: "Import local geospatial files (GeoParquet, GeoJSON, GPKG, Shapefile, CSV, Parquet) into project Postgres via ogr2ogr. Triggers on data import, load shapefile, geoparquet ingest, ogr2ogr."
+description: "Import local geospatial files (GeoParquet, GeoJSON, GPKG, Shapefile, CSV, Parquet) into project Postgres via ogr2ogr. Triggers on data import, load shapefile, geoparquet ingest, ogr2ogr. For gzip/zip CSV COPY and 1-of-N chunks, use @geobase-worker-csv-zip-import."
 metadata:
   author: geobase
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Project DB: Local Data Import
@@ -14,6 +14,7 @@ metadata:
 - GeoParquet, GeoJSON, GPKG, Shapefile, CSV, Parquet → Postgres
 - Needs `DATABASE_URI` in the user's local environment (human in the loop — e.g. gitignored `.env.db`, direnv, or exported shell vars; not in chat)
 - **Not** for OSM worker import (`@geobase-worker-osm-import`) or Overture Maps (`@geobase-worker-overture-import`)
+- **Not** for worker `csvZipImport` of gzip/zip CSV, preserved headers, both `the_geom` columns, or 1-of-N chunk append (`@geobase-worker-csv-zip-import`)
 
 ## Required Inputs
 
@@ -38,7 +39,9 @@ See `@geobase` → **Secrets (human in the loop)**.
 ## Core Rule
 
 Use `ogr2ogr` as the default import tool for geospatial vector datasets.
-For non-geospatial tabular files, use `COPY`/`\copy` or Python loaders.
+For non-geospatial tabular files on this local path, use `COPY`/`\copy` or Python loaders.
+
+Prefer worker `csvZipImport` (`@geobase-worker-csv-zip-import`) when the source is gzip/zip CSV, headers must stay quoted, both `the_geom` and `the_geom_webmercator` must survive, or the object exceeds the 50 MiB Storage cap and needs 1-of-N chunks. `ogr2ogr` launders identifiers and typically keeps one geometry column.
 
 ## Procedure
 
