@@ -12,7 +12,7 @@ metadata:
 
 - Import OpenStreetMap data into a Geobase project via worker job
 - Validate OSM import payload, region, or job status
-- **Not** for Overture Maps (`@geobase-worker-overture-import`) or local file import (`@geobase-project-db-data-import`)
+- **Not** for Overture Maps (`@geobase-worker-overture-import`), local file import (`@geobase-project-db-data-import`), or gzip/zip CSV COPY (`@geobase-worker-csv-zip-import`)
 
 ## Secrets (human in the loop)
 

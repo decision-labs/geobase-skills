@@ -75,6 +75,7 @@ Bundle page: **https://skills.sh/decision-labs/geobase-skills**
 | | GeoAI embeddings (raster / GeoTIFF) | `@geobase-worker-geoai-embeddings` |
 | | OSM import | `@geobase-worker-osm-import` |
 | | Overture Maps import | `@geobase-worker-overture-import` |
+| | CSV zip/gzip COPY import | `@geobase-worker-csv-zip-import` |
 | | PostGIS → PMTiles archive | `@geobase-worker-archive-to-pmtiles` |
 | **Maps** | Vector tiles / MapLibre | `@geobase-tileserver` |
 | | Raster COG / Titiler | `@geobase-titiler` |

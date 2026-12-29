@@ -74,6 +74,7 @@ Sections below that reference `geobase-cli` describe the **target** workflow onc
 | Vector map from PostGIS table | `@geobase-tileserver` |
 | Raster COG / satellite on map | `@geobase-titiler` |
 | Import local files to project DB | `@geobase-project-db-data-import` |
+| Gzip/zip CSV COPY / chunked CSV import | `@geobase-worker-csv-zip-import` |
 | OSM import job | `@geobase-worker-osm-import` |
 | Overture Maps import job | `@geobase-worker-overture-import` |
 | PostGIS table → PMTiles archive | `@geobase-worker-archive-to-pmtiles` |
@@ -178,6 +179,7 @@ For worker job flows and troubleshooting, use:
 
 - `@geobase-worker-osm-import`
 - `@geobase-worker-overture-import`
+- `@geobase-worker-csv-zip-import`
 - `@geobase-worker-archive-to-pmtiles`
 - `@geobase-worker-geoai-embeddings`
 - `@geobase-worker-srai-embeddings`

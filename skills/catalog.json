@@ -87,6 +87,13 @@
       "path": "skills/geobase-worker-archive-to-pmtiles"
     },
     {
+      "name": "geobase-worker-csv-zip-import",
+      "area": "workers",
+      "dependencies": ["geobase"],
+      "description": "Create and validate csvZipImport worker jobs: gzip/zip CSV COPY with preserved headers and 1-of-N chunk append. Triggers on csvZipImport, CSV gzip zip import, chunked CSV, the_geom_webmercator COPY.",
+      "path": "skills/geobase-worker-csv-zip-import"
+    },
+    {
       "name": "geobase-tileserver",
       "area": "maps",
       "dependencies": ["geobase"],
